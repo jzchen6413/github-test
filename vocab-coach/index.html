@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 單字記憶教練（4 感官學習法 Demo）</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-link"><a href="../index.html">← 返回首頁</a></div>
+
+  <header>
+    <h1>🧠 AI 單字記憶教練</h1>
+    <p>靈感來自「NotebookLM + Gemini 把單字表變成記憶教練」的概念示範。</p>
+    <p>4 種感官刺激：👁️ 圖像聯想　👂 真人發音　📖 例句閱讀　✋ 互動測驗</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-target="flashcard-panel">記憶卡</button>
+    <button class="tab-btn" data-target="quiz-panel">測驗模式</button>
+  </div>
+
+  <section id="flashcard-panel" class="panel active">
+    <div class="progress-row">
+      <span id="progress-label">1 / 12</span>
+      <span id="known-label">已學會 0 / 12</span>
+    </div>
+
+    <div class="card-scene">
+      <div class="card" id="card">
+        <div class="card-face card-front">
+          <div class="card-emoji" id="card-emoji">🌸</div>
+          <div class="card-word" id="card-word">Word</div>
+          <div class="card-ipa" id="card-ipa">/ipa/</div>
+          <span class="card-pos" id="card-pos">adj.</span>
+          <button class="speak-btn" id="speak-front" title="播放發音">🔊</button>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-word" id="back-word">Word adj.</div>
+          <div class="section-label">中文意思</div>
+          <div class="section-text" id="meaning-zh">—</div>
+          <div class="section-label">English</div>
+          <div class="section-text" id="meaning-en">—</div>
+          <div class="section-label">例句</div>
+          <div class="section-text" id="example-text">—</div>
+          <button class="speak-btn" id="speak-back" title="播放例句發音">🔊</button>
+          <div class="section-label">記憶聯想故事</div>
+          <div class="section-text" id="story-text">—</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="card-hint">點卡片翻面看詳解，點喇叭聽發音</p>
+
+    <div class="controls">
+      <button class="nav-btn" id="prev-btn">← 上一個</button>
+      <button class="nav-btn known-btn" id="known-btn">標記已學會</button>
+      <button class="nav-btn" id="next-btn-card">下一個 →</button>
+    </div>
+  </section>
+
+  <section id="quiz-panel" class="panel">
+    <div class="quiz-card">
+      <div class="quiz-word" id="quiz-word">Word</div>
+      <div class="quiz-question" id="quiz-progress">第 1 / 12 題</div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-footer">
+        <span></span>
+        <button class="next-btn" id="next-quiz-btn">下一題 →</button>
+      </div>
+    </div>
+    <div class="quiz-score" id="quiz-score">分數：0 / 0</div>
+  </section>
+
+  <footer>
+    此為概念示範專案，單字資料為手動範例；真實情境可改用 LLM API 批次生成內容、
+    圖片生成 API 產生插圖、TTS 服務產生真人發音。
+  </footer>
+
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
