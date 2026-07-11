@@ -1,7 +1,9 @@
 const STORAGE_KEY = "vocab-coach-known-words";
+const QUIZ_STATS_KEY = "vocab-coach-quiz-stats";
 
 let currentIndex = 0;
 let knownWords = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let quizStats = JSON.parse(localStorage.getItem(QUIZ_STATS_KEY) || "null") || { answered: 0, correct: 0 };
 
 const cardEl = document.getElementById("card");
 const cardEmoji = document.getElementById("card-emoji");
@@ -11,10 +13,12 @@ const cardPos = document.getElementById("card-pos");
 const backWord = document.getElementById("back-word");
 const meaningZh = document.getElementById("meaning-zh");
 const meaningEn = document.getElementById("meaning-en");
+const exampleEmoji = document.getElementById("example-emoji");
 const exampleText = document.getElementById("example-text");
 const storyText = document.getElementById("story-text");
 const progressLabel = document.getElementById("progress-label");
-const knownLabel = document.getElementById("known-label");
+const statKnown = document.getElementById("stat-known");
+const statQuiz = document.getElementById("stat-quiz");
 const knownBtn = document.getElementById("known-btn");
 
 function speak(text) {
@@ -33,6 +37,20 @@ function saveKnown() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...knownWords]));
 }
 
+function saveQuizStats() {
+  localStorage.setItem(QUIZ_STATS_KEY, JSON.stringify(quizStats));
+}
+
+function renderStats() {
+  statKnown.textContent = `👁️ 已學會 ${knownWords.size} / ${WORDS.length}`;
+  if (quizStats.answered === 0) {
+    statQuiz.textContent = "🎯 累計正確率 —（尚未作答）";
+  } else {
+    const pct = Math.round((quizStats.correct / quizStats.answered) * 100);
+    statQuiz.textContent = `🎯 累計正確率 ${pct}%（共作答 ${quizStats.answered} 題）`;
+  }
+}
+
 function renderCard() {
   const w = WORDS[currentIndex];
   cardEl.classList.remove("flipped");
@@ -45,13 +63,14 @@ function renderCard() {
   backWord.textContent = `${w.word} ${w.pos}`;
   meaningZh.textContent = w.meaningZh;
   meaningEn.textContent = w.meaningEn;
+  exampleEmoji.textContent = w.emoji;
   exampleText.textContent = w.example;
   storyText.textContent = w.story;
 
   progressLabel.textContent = `${currentIndex + 1} / ${WORDS.length}`;
-  knownLabel.textContent = `已學會 ${knownWords.size} / ${WORDS.length}`;
   knownBtn.classList.toggle("is-known", knownWords.has(w.word));
   knownBtn.textContent = knownWords.has(w.word) ? "✓ 已學會" : "標記已學會";
+  renderStats();
 }
 
 function flipCard() {
@@ -137,7 +156,7 @@ function renderQuiz() {
     quizOptionsEl.appendChild(btn);
   });
 
-  quizScoreEl.textContent = `分數：${score} / ${answered}`;
+  quizScoreEl.textContent = `本輪分數：${score} / ${answered}`;
 }
 
 function selectAnswer(btn, chosen, correctAnswer) {
@@ -145,8 +164,10 @@ function selectAnswer(btn, chosen, correctAnswer) {
   allBtns.forEach((b) => (b.disabled = true));
 
   answered++;
+  quizStats.answered++;
   if (chosen === correctAnswer) {
     score++;
+    quizStats.correct++;
     btn.classList.add("correct");
   } else {
     btn.classList.add("wrong");
@@ -154,7 +175,9 @@ function selectAnswer(btn, chosen, correctAnswer) {
       if (b.textContent === correctAnswer) b.classList.add("correct");
     });
   }
-  quizScoreEl.textContent = `分數：${score} / ${answered}`;
+  saveQuizStats();
+  quizScoreEl.textContent = `本輪分數：${score} / ${answered}`;
+  renderStats();
   nextBtn.classList.add("show");
 }
 

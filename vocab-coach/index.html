@@ -20,10 +20,14 @@
     <button class="tab-btn" data-target="quiz-panel">測驗模式</button>
   </div>
 
+  <div class="stats-bar">
+    <span id="stat-known">👁️ 已學會 0 / 12</span>
+    <span id="stat-quiz">🎯 累計正確率 —（尚未作答）</span>
+  </div>
+
   <section id="flashcard-panel" class="panel active">
     <div class="progress-row">
       <span id="progress-label">1 / 12</span>
-      <span id="known-label">已學會 0 / 12</span>
     </div>
 
     <div class="card-scene">
@@ -41,8 +45,11 @@
           <div class="section-text" id="meaning-zh">—</div>
           <div class="section-label">English</div>
           <div class="section-text" id="meaning-en">—</div>
-          <div class="section-label">例句</div>
-          <div class="section-text" id="example-text">—</div>
+          <div class="section-label">例句（與圖像對應的情境）</div>
+          <div class="section-text example-row">
+            <span class="example-emoji" id="example-emoji">🌸</span>
+            <span id="example-text">—</span>
+          </div>
           <button class="speak-btn" id="speak-back" title="播放例句發音">🔊</button>
           <div class="section-label">記憶聯想故事</div>
           <div class="section-text" id="story-text">—</div>
@@ -69,7 +76,7 @@
         <button class="next-btn" id="next-quiz-btn">下一題 →</button>
       </div>
     </div>
-    <div class="quiz-score" id="quiz-score">分數：0 / 0</div>
+    <div class="quiz-score" id="quiz-score">本輪分數：0 / 0</div>
   </section>
 
   <footer>

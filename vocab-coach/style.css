@@ -88,14 +88,39 @@ header p {
   align-items: center;
 }
 
+.stats-bar {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 18px;
+  opacity: 0.95;
+  flex-wrap: wrap;
+}
+
 .progress-row {
   width: 100%;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   color: #fff;
   font-size: 13px;
   margin-bottom: 8px;
   opacity: 0.9;
+}
+
+.example-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.example-emoji {
+  font-size: 20px;
+  line-height: 1.5;
+  flex-shrink: 0;
 }
 
 .card-scene {

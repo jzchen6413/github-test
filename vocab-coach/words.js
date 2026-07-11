@@ -7,9 +7,9 @@ const WORDS = [
     pos: "adj.",
     meaningZh: "短暫的、稍縱即逝的",
     meaningEn: "lasting for a very short time",
-    example: "Fame on social media can be ephemeral — here today, forgotten tomorrow.",
+    example: "The cherry blossoms were ephemeral, blooming brilliantly for barely a week before the petals fell.",
     emoji: "🌸",
-    story: "曇花（epiphyllum）只在深夜綻放一瞬間就凋謝，那份美麗就是 ephemeral（短暫的）。"
+    story: "櫻花每年只盛開短短一週就凋謝，那份稍縱即逝的美麗，就是 ephemeral。"
   },
   {
     word: "Resilient",
@@ -57,7 +57,7 @@ const WORDS = [
     pos: "adj.",
     meaningZh: "模稜兩可的、含糊不清的",
     meaningEn: "open to more than one interpretation",
-    example: "His ambiguous answer left everyone confused about the real plan.",
+    example: "His answer was as ambiguous as a foggy crossroads — nobody could tell which direction he really meant.",
     emoji: "🌫️",
     story: "想像一團濃霧籠罩十字路口，看不清該往左還是往右 —— 意義不明，就是 ambiguous。"
   },
@@ -77,7 +77,7 @@ const WORDS = [
     pos: "n.",
     meaningZh: "意外的驚喜、機緣巧合",
     meaningEn: "finding something good without looking for it",
-    example: "Meeting my best friend on a delayed flight was pure serendipity.",
+    example: "She wasn't searching for anything, but spotting a four-leaf clover on her walk felt like pure serendipity.",
     emoji: "🍀",
     story: "想像走在路上不小心踢到一枚四葉幸運草，沒有刻意尋找，卻幸運地遇見它。"
   },
@@ -87,7 +87,7 @@ const WORDS = [
     pos: "adj.",
     meaningZh: "頑強的、不屈不撓的",
     meaningEn: "holding firmly to something, persistent",
-    example: "The tenacious climber kept going even after three failed attempts.",
+    example: "The tenacious puppy clamped its jaw on the rope and refused to let go, no matter how hard we pulled.",
     emoji: "🐾",
     story: "想像一隻小狗咬住繩子的一端，無論怎麼拉都死死不放 —— 那股堅持就是 tenacious。"
   },
@@ -117,7 +117,7 @@ const WORDS = [
     pos: "adj.",
     meaningZh: "生動的、鮮明的",
     meaningEn: "producing powerful feelings or clear images in the mind",
-    example: "She gave a vivid description of the sunset, and I could almost see it.",
+    example: "The double rainbow after the storm was so vivid that everyone stopped to take photos.",
     emoji: "🌈",
     story: "想像一道色彩飽和到炸裂的彩虹畫面，鮮明到讓人過目不忘，那就是 vivid。"
   }
